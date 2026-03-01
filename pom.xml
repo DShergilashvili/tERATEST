@@ -9,31 +9,45 @@
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Terabank API Automation Tests</name>
-    <description>Maven Java API automation tests for Terabank</description>
+    <name>Terabank API Automation Tests (BDD)</name>
+    <description>Maven Java BDD API automation tests for Terabank using Cucumber + REST Assured</description>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <junit.version>5.10.1</junit.version>
+        <cucumber.version>7.15.0</cucumber.version>
         <rest-assured.version>5.4.0</rest-assured.version>
         <jackson.version>2.16.1</jackson.version>
-        <allure.version>2.25.0</allure.version>
+        <junit.platform.version>1.10.1</junit.platform.version>
     </properties>
 
     <dependencies>
-        <!-- JUnit 5 -->
+        <!-- Cucumber BDD -->
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>${junit.version}</version>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>${junit.version}</version>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit Platform (required for Cucumber runner) -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <version>${junit.platform.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <version>${junit.platform.version}</version>
             <scope>test</scope>
         </dependency>
 
@@ -51,26 +65,18 @@
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
-
-        <!-- Allure Reporting (optional) -->
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-junit5</artifactId>
-            <version>${allure.version}</version>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Maven Surefire Plugin for running tests -->
+            <!-- Maven Surefire Plugin — runs Cucumber via JUnit Platform -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.3</version>
                 <configuration>
                     <includes>
-                        <include>**/*Test.java</include>
+                        <include>**/CucumberTestRunner.java</include>
                     </includes>
                 </configuration>
             </plugin>
