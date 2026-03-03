@@ -10,20 +10,30 @@
     <packaging>jar</packaging>
 
     <name>Terabank API Automation Tests</name>
-    <description>Maven Java API automation tests for Terabank</description>
+    <description>Maven Java API automation tests for Terabank - Cucumber + JUnit 5</description>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- JUnit 5 -->
         <junit.version>5.10.1</junit.version>
+        <junit-platform.version>1.10.1</junit-platform.version>
+        <!-- Cucumber -->
+        <cucumber.version>7.15.0</cucumber.version>
+        <!-- REST Assured -->
         <rest-assured.version>5.4.0</rest-assured.version>
+        <!-- Jackson -->
         <jackson.version>2.16.1</jackson.version>
+        <!-- Allure -->
         <allure.version>2.25.0</allure.version>
     </properties>
 
     <dependencies>
-        <!-- JUnit 5 -->
+
+        <!-- ================================================================ -->
+        <!-- JUnit 5                                                           -->
+        <!-- ================================================================ -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
@@ -37,7 +47,43 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- REST Assured -->
+        <!-- JUnit Platform Suite (for Cucumber @Suite runner) -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <version>${junit-platform.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ================================================================ -->
+        <!-- Cucumber                                                          -->
+        <!-- ================================================================ -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Cucumber JUnit 5 Platform Engine -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- PicoContainer for dependency injection between step-definition classes -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ================================================================ -->
+        <!-- REST Assured                                                      -->
+        <!-- ================================================================ -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
@@ -45,35 +91,37 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Jackson for JSON -->
+        <!-- ================================================================ -->
+        <!-- Jackson (JSON serialisation / deserialisation)                    -->
+        <!-- ================================================================ -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
 
-        <!-- Allure Reporting (optional) -->
+        <!-- ================================================================ -->
+        <!-- Allure reporting                                                  -->
+        <!-- ================================================================ -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-junit5</artifactId>
             <version>${allure.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- Allure Cucumber 7 integration -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <version>${allure.version}</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Maven Surefire Plugin for running tests -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.3</version>
-                <configuration>
-                    <includes>
-                        <include>**/*Test.java</include>
-                    </includes>
-                </configuration>
-            </plugin>
 
             <!-- Maven Compiler Plugin -->
             <plugin>
@@ -85,6 +133,22 @@
                     <target>11</target>
                 </configuration>
             </plugin>
+
+            <!-- Maven Surefire Plugin – runs JUnit 5 + Cucumber suite -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.3</version>
+                <configuration>
+                    <includes>
+                        <!-- Plain JUnit 5 tests -->
+                        <include>**/*Test.java</include>
+                        <!-- Cucumber runner (JUnit Platform @Suite) -->
+                        <include>**/CucumberRunner.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
 </project>
